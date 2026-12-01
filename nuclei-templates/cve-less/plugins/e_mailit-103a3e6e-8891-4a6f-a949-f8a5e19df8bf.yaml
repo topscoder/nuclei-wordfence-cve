@@ -2,7 +2,7 @@ id: e_mailit-103a3e6e-8891-4a6f-a949-f8a5e19df8bf
 
 info:
   name: >
-    WeShare Buttons <= 13.0.0 - Authenticated (Administrator+) Stored Cross-Site Scripting
+    WeShare Buttons <= 14.0.1 - Authenticated (Administrator+) Stored Cross-Site Scripting
   author: topscoder
   severity: low
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 13.0.0')
+          - compare_versions(version, '<= 14.0.1')
