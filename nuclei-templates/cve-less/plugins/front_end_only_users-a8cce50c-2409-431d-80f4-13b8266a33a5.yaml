@@ -2,7 +2,7 @@ id: front_end_only_users-a8cce50c-2409-431d-80f4-13b8266a33a5
 
 info:
   name: >
-    Front End Users <= 3.2.33 - Authenticated (Contributor+) Stored Cross-Site Scripting
+    Front End Users <= 3.2.35 - Authenticated (Contributor+) Stored Cross-Site Scripting
   author: topscoder
   severity: low
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 3.2.33')
+          - compare_versions(version, '<= 3.2.35')
