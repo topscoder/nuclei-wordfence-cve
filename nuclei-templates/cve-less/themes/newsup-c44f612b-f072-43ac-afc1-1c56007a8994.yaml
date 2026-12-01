@@ -1,0 +1,51 @@
+id: newsup-c44f612b-f072-43ac-afc1-1c56007a8994
+
+info:
+  name: >
+    Newsup <= 5.7.2 - Unauthenticated Stored Cross-Site Scripting
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/c44f612b-f072-43ac-afc1-1c56007a8994?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/themes/newsup/"
+    google-query: inurl:"/wp-content/themes/newsup/"
+    shodan-query: 'http.html:"wp-content/themes/newsup/"'
+  tags: cve,wordpress,wp-theme,newsup,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/themes/newsup/style.css"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Version:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "newsup"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 5.7.2')
