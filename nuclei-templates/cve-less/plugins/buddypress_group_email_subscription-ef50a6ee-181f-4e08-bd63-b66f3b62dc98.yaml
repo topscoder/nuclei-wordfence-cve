@@ -1,0 +1,51 @@
+id: buddypress_group_email_subscription-ef50a6ee-181f-4e08-bd63-b66f3b62dc98
+
+info:
+  name: >
+    BuddyPress Group Email Subscription <= 4.2.4 - Authenticated (Subscriber+) Stored Cross-Site Scripting via Group Notice Subject
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/ef50a6ee-181f-4e08-bd63-b66f3b62dc98?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/buddypress-group-email-subscription/"
+    google-query: inurl:"/wp-content/plugins/buddypress-group-email-subscription/"
+    shodan-query: 'http.html:"wp-content/plugins/buddypress-group-email-subscription/"'
+  tags: cve,wordpress,wp-plugin,buddypress-group-email-subscription,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/buddypress-group-email-subscription/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "buddypress-group-email-subscription"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 4.2.4')
