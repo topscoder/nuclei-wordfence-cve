@@ -2,7 +2,7 @@ id: mshop_naver_talktalk-dc8f6991-cdde-4c14-9f1b-35fe83d200f9
 
 info:
   name: >
-    코드엠샵 소셜톡 <= 1.2.1 - Authenticated (Contributor+) Stored Cross-Site Scripting
+    코드엠샵 소셜톡 <= 1.2.2 - Authenticated (Contributor+) Stored Cross-Site Scripting
   author: topscoder
   severity: low
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 1.2.1')
+          - compare_versions(version, '<= 1.2.2')
