@@ -2,7 +2,7 @@ id: perfect_survey-e9388404-40b9-4d2c-b009-0417ff48e74c
 
 info:
   name: >
-    Perfect Survey <= 1.5.2 - Unauthenticated Stored Cross-Site Scripting via IP
+    Perfect Survey < 1.5.2 - Unauthenticated Stored Cross-Site Scripting via IP
   author: topscoder
   severity: high
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 1.5.2')
+          - compare_versions(version, '< 1.5.2')
