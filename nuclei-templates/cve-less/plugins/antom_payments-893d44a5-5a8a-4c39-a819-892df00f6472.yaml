@@ -2,7 +2,7 @@ id: antom_payments-893d44a5-5a8a-4c39-a819-892df00f6472
 
 info:
   name: >
-    Antom Payments <= 2.0.11 - Unauthenticated Insecure Direct Object Reference
+    Antom Payments < 2.0.12 - Unauthenticated Insecure Direct Object Reference
   author: topscoder
   severity: low
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 2.0.11')
+          - compare_versions(version, '< 2.0.12')
