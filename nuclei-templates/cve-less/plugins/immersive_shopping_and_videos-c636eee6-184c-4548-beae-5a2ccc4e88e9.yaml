@@ -1,0 +1,51 @@
+id: immersive_shopping_and_videos-c636eee6-184c-4548-beae-5a2ccc4e88e9
+
+info:
+  name: >
+    Immersive Shopping and Videos <= 1.16 - Unauthenticated Authentication Bypass to Administrator via WP-Cron Catalog Synchronization
+  author: topscoder
+  severity: critical
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/c636eee6-184c-4548-beae-5a2ccc4e88e9?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/immersive-shopping-and-videos/"
+    google-query: inurl:"/wp-content/plugins/immersive-shopping-and-videos/"
+    shodan-query: 'http.html:"wp-content/plugins/immersive-shopping-and-videos/"'
+  tags: cve,wordpress,wp-plugin,immersive-shopping-and-videos,critical,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/immersive-shopping-and-videos/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "immersive-shopping-and-videos"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '>= 1.15', '<= 1.16')
