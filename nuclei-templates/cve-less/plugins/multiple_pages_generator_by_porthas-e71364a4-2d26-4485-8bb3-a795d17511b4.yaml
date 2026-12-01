@@ -1,0 +1,51 @@
+id: multiple_pages_generator_by_porthas-e71364a4-2d26-4485-8bb3-a795d17511b4
+
+info:
+  name: >
+    MPG – Multiple Page Generator, Bulk Landing Pages & Programmatic SEO <= 4.2.6 - Reflected Cross-Site Scripting
+  author: topscoder
+  severity: medium
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/e71364a4-2d26-4485-8bb3-a795d17511b4?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/multiple-pages-generator-by-porthas/"
+    google-query: inurl:"/wp-content/plugins/multiple-pages-generator-by-porthas/"
+    shodan-query: 'http.html:"wp-content/plugins/multiple-pages-generator-by-porthas/"'
+  tags: cve,wordpress,wp-plugin,multiple-pages-generator-by-porthas,medium,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/multiple-pages-generator-by-porthas/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "multiple-pages-generator-by-porthas"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 4.2.6')
