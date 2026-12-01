@@ -2,7 +2,7 @@ id: mobile_dj_manager-34da0e53-70d0-49ea-be7c-c2f610467172
 
 info:
   name: >
-    MDJM Event Management <= 1.7.6 - Authenticated (Subscriber+) Privilege Escalation
+    MDJM Event Management <= 1.7.8.9 - Authenticated (Subscriber+) Privilege Escalation
   author: topscoder
   severity: low
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 1.7.6')
+          - compare_versions(version, '<= 1.7.8.9')
