@@ -1,0 +1,51 @@
+id: mapsvg_lite_interactive_vector_maps-db39dc11-0e36-4201-8bd1-febda0e064e1
+
+info:
+  name: >
+    MapSVG – Vector maps, Google Maps, Image maps – with AI assistant <= 9.0.8 - Reflected Cross-Site Scripting
+  author: topscoder
+  severity: medium
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/db39dc11-0e36-4201-8bd1-febda0e064e1?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/mapsvg-lite-interactive-vector-maps/"
+    google-query: inurl:"/wp-content/plugins/mapsvg-lite-interactive-vector-maps/"
+    shodan-query: 'http.html:"wp-content/plugins/mapsvg-lite-interactive-vector-maps/"'
+  tags: cve,wordpress,wp-plugin,mapsvg-lite-interactive-vector-maps,medium,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/mapsvg-lite-interactive-vector-maps/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "mapsvg-lite-interactive-vector-maps"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 9.0.8')
