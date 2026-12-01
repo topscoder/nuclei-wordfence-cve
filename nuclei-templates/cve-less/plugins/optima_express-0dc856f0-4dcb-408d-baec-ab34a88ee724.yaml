@@ -2,7 +2,7 @@ id: optima_express-0dc856f0-4dcb-408d-baec-ab34a88ee724
 
 info:
   name: >
-    Optima Express IDX <= 9.0.1 - Missing Authorization
+    Optima Express IDX <= 9.0.2 - Missing Authorization
   author: topscoder
   severity: high
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 9.0.1')
+          - compare_versions(version, '<= 9.0.2')
