@@ -2,7 +2,7 @@ id: fyrebox_shortcode-d800a4e5-0af4-47b5-bdeb-126b21ad0ff1
 
 info:
   name: >
-    Fyrebox Quizzes <= 3.0 - Cross-Site Request Forgery to Stored Cross-Site Scripting
+    Fyrebox Quizzes <= 3.1 - Cross-Site Request Forgery to Stored Cross-Site Scripting
   author: topscoder
   severity: medium
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 3.0')
+          - compare_versions(version, '<= 3.1')
