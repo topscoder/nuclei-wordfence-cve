@@ -1,0 +1,51 @@
+id: widgetize_pages_light-c61a3b32-654e-4158-832f-0eb6743c9070
+
+info:
+  name: >
+    Widgetize Pages Light <= 3.0 - Unauthenticated Stored Cross-Site Scripting via 'sbm_title' Parameter
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/c61a3b32-654e-4158-832f-0eb6743c9070?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/widgetize-pages-light/"
+    google-query: inurl:"/wp-content/plugins/widgetize-pages-light/"
+    shodan-query: 'http.html:"wp-content/plugins/widgetize-pages-light/"'
+  tags: cve,wordpress,wp-plugin,widgetize-pages-light,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/widgetize-pages-light/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "widgetize-pages-light"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 3.0')
