@@ -1,0 +1,51 @@
+id: webtoffee_product_feed-2b95b2c4-9c9e-41e0-8de6-4f2a79458465
+
+info:
+  name: >
+    WebToffee WooCommerce Product Feeds <= 2.4.4 - Authenticated (Administrator+) Path Traversal to Arbitrary File Write via 'cron_id' Parameter
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/2b95b2c4-9c9e-41e0-8de6-4f2a79458465?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/webtoffee-product-feed/"
+    google-query: inurl:"/wp-content/plugins/webtoffee-product-feed/"
+    shodan-query: 'http.html:"wp-content/plugins/webtoffee-product-feed/"'
+  tags: cve,wordpress,wp-plugin,webtoffee-product-feed,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/webtoffee-product-feed/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "webtoffee-product-feed"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.4.4')
