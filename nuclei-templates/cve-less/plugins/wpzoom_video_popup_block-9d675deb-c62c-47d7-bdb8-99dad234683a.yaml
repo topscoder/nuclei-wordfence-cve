@@ -1,0 +1,51 @@
+id: wpzoom_video_popup_block-9d675deb-c62c-47d7-bdb8-99dad234683a
+
+info:
+  name: >
+    Video Popup Block – YouTube, Vimeo, TikTok Lightbox by WPZOOM 1.1.2 - 1.1.8 - Authenticated (Contributor+) Stored Cross-Site Scripting
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/9d675deb-c62c-47d7-bdb8-99dad234683a?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/wpzoom-video-popup-block/"
+    google-query: inurl:"/wp-content/plugins/wpzoom-video-popup-block/"
+    shodan-query: 'http.html:"wp-content/plugins/wpzoom-video-popup-block/"'
+  tags: cve,wordpress,wp-plugin,wpzoom-video-popup-block,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/wpzoom-video-popup-block/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "wpzoom-video-popup-block"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '>= 1.1.2', '<= 1.1.8')
