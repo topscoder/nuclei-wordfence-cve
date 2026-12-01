@@ -1,0 +1,51 @@
+id: expresstechsoftwares_memberpress_discord_add_on-2da2f436-1b6d-4475-976c-8db187608491
+
+info:
+  name: >
+    ExpressTechSoftwares Addon for MemberPress and Discord <= 1.1.5 - Unauthenticated Privilege Escalation
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/2da2f436-1b6d-4475-976c-8db187608491?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/expresstechsoftwares-memberpress-discord-add-on/"
+    google-query: inurl:"/wp-content/plugins/expresstechsoftwares-memberpress-discord-add-on/"
+    shodan-query: 'http.html:"wp-content/plugins/expresstechsoftwares-memberpress-discord-add-on/"'
+  tags: cve,wordpress,wp-plugin,expresstechsoftwares-memberpress-discord-add-on,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/expresstechsoftwares-memberpress-discord-add-on/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "expresstechsoftwares-memberpress-discord-add-on"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 1.1.5')
