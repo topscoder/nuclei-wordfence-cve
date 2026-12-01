@@ -2,7 +2,7 @@ id: bard-1cebb69a-3096-48fa-903c-b4eff62eec6d
 
 info:
   name: >
-    Bard <= 2.229 - Missing Authorization
+    Bard <= 2.236 - Missing Authorization
   author: topscoder
   severity: high
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 2.229')
+          - compare_versions(version, '<= 2.236')
