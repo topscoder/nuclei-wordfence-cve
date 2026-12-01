@@ -2,7 +2,7 @@ id: order_tracking-5401221c-68cb-477d-b422-d5d65fc8286b
 
 info:
   name: >
-    Order Tracking <= 3.4.4 - Missing Authorization
+    Order Tracking <= 3.6.2 - Missing Authorization
   author: topscoder
   severity: high
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 3.4.4')
+          - compare_versions(version, '<= 3.6.2')
