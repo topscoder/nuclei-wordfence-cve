@@ -1,0 +1,51 @@
+id: wp_russian_typograph-0f8f5785-ecff-476d-bcb6-044cc5f665f4
+
+info:
+  name: >
+    WP Typograph Lite <= 2.3.5 - Authenticated (Subscriber+) Stored Cross-Site Scripting via Comment Content
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/0f8f5785-ecff-476d-bcb6-044cc5f665f4?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/wp-russian-typograph/"
+    google-query: inurl:"/wp-content/plugins/wp-russian-typograph/"
+    shodan-query: 'http.html:"wp-content/plugins/wp-russian-typograph/"'
+  tags: cve,wordpress,wp-plugin,wp-russian-typograph,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/wp-russian-typograph/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "wp-russian-typograph"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.3.5')
