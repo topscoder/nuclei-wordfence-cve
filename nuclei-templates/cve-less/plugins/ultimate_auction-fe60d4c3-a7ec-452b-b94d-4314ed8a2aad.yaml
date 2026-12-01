@@ -1,0 +1,51 @@
+id: ultimate_auction-fe60d4c3-a7ec-452b-b94d-4314ed8a2aad
+
+info:
+  name: >
+    Ultimate WordPress Auction <= 4.3.5 - Authenticated (Contributor+) Stored DOM-Based Cross-Site Scripting via 'wdm-image-N' Post Meta via Classic Editor Custom Fields
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/fe60d4c3-a7ec-452b-b94d-4314ed8a2aad?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/ultimate-auction/"
+    google-query: inurl:"/wp-content/plugins/ultimate-auction/"
+    shodan-query: 'http.html:"wp-content/plugins/ultimate-auction/"'
+  tags: cve,wordpress,wp-plugin,ultimate-auction,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/ultimate-auction/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "ultimate-auction"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 4.3.5')
