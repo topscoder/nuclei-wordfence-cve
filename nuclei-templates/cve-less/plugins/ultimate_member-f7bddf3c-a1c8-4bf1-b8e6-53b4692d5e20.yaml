@@ -1,0 +1,51 @@
+id: ultimate_member-f7bddf3c-a1c8-4bf1-b8e6-53b4692d5e20
+
+info:
+  name: >
+    Ultimate Member – User Profile, Registration, Login, Member Directory, Content Restriction & Membership Plugin <= 2.14.1 - Unauthenticated Stored Cross-Site Scripting
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/f7bddf3c-a1c8-4bf1-b8e6-53b4692d5e20?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/ultimate-member/"
+    google-query: inurl:"/wp-content/plugins/ultimate-member/"
+    shodan-query: 'http.html:"wp-content/plugins/ultimate-member/"'
+  tags: cve,wordpress,wp-plugin,ultimate-member,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/ultimate-member/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "ultimate-member"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.14.1')
