@@ -2,7 +2,7 @@ id: front_editor-32832d82-8d23-4825-8d31-71d223eaceed
 
 info:
   name: >
-    WP Front User Submit / Front Editor <= 4.9.4 - Cross-Site Request Forgery
+    WP Front User Submit / Front Editor <= 5.2.2 - Cross-Site Request Forgery
   author: topscoder
   severity: medium
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 4.9.4')
+          - compare_versions(version, '<= 5.2.2')
