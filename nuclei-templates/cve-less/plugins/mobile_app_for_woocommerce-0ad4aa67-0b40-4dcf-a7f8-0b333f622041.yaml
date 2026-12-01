@@ -2,7 +2,7 @@ id: mobile_app_for_woocommerce-0ad4aa67-0b40-4dcf-a7f8-0b333f622041
 
 info:
   name: >
-    Mobile App for WooCommerce: ShopApper Mobile App Builder Service for WooCommerce <= 0.4.69 - Missing Authorization to Authenticated (Subscriber+) Stock Update
+    Mobile App for WooCommerce: ShopApper Mobile App Builder Service for WooCommerce < 0.4.63 - Missing Authorization to Authenticated (Subscriber+) Stock Update
   author: topscoder
   severity: low
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 0.4.69')
+          - compare_versions(version, '< 0.4.63')
