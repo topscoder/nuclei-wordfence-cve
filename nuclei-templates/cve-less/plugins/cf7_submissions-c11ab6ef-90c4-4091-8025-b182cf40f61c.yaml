@@ -2,7 +2,7 @@ id: cf7_submissions-c11ab6ef-90c4-4091-8025-b182cf40f61c
 
 info:
   name: >
-    CF7 Submissions <= 0.26 - Missing Authorization
+    CF7 Submissions <= 0.27 - Missing Authorization
   author: topscoder
   severity: high
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 0.26')
+          - compare_versions(version, '<= 0.27')
