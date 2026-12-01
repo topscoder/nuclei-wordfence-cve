@@ -1,0 +1,51 @@
+id: paytr_sanal_pos_woocommerce_iframe_api-db95a4cb-330a-4aa3-9e57-d66746880cf2
+
+info:
+  name: >
+    PayTR Sanal POS WooCommerce – iFrame API <= 3.1.2 - Unauthenticated Sensitive Information Exposure
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/db95a4cb-330a-4aa3-9e57-d66746880cf2?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/paytr-sanal-pos-woocommerce-iframe-api/"
+    google-query: inurl:"/wp-content/plugins/paytr-sanal-pos-woocommerce-iframe-api/"
+    shodan-query: 'http.html:"wp-content/plugins/paytr-sanal-pos-woocommerce-iframe-api/"'
+  tags: cve,wordpress,wp-plugin,paytr-sanal-pos-woocommerce-iframe-api,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/paytr-sanal-pos-woocommerce-iframe-api/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "paytr-sanal-pos-woocommerce-iframe-api"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 3.1.2')
