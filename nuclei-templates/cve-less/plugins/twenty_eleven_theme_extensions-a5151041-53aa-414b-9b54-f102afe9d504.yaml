@@ -1,0 +1,51 @@
+id: twenty_eleven_theme_extensions-a5151041-53aa-414b-9b54-f102afe9d504
+
+info:
+  name: >
+    Twenty Eleven Theme Extensions <= 1.2 - Authenticated (Subscriber+) Stored Cross-Site Scripting via 'custom-css' and 'headline-text' Parameters via Missing Authorization
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/a5151041-53aa-414b-9b54-f102afe9d504?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/twenty-eleven-theme-extensions/"
+    google-query: inurl:"/wp-content/plugins/twenty-eleven-theme-extensions/"
+    shodan-query: 'http.html:"wp-content/plugins/twenty-eleven-theme-extensions/"'
+  tags: cve,wordpress,wp-plugin,twenty-eleven-theme-extensions,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/twenty-eleven-theme-extensions/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "twenty-eleven-theme-extensions"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 1.2')
