@@ -2,7 +2,7 @@ id: eventer-0f6be03e-1aa1-4e34-b899-90a55423a80b
 
 info:
   name: >
-    Eventer <= 3.9.6 - Missing Authorization
+    Eventer <= 3.11.3.2 - Missing Authorization
   author: topscoder
   severity: high
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 3.9.6')
+          - compare_versions(version, '<= 3.11.3.2')
