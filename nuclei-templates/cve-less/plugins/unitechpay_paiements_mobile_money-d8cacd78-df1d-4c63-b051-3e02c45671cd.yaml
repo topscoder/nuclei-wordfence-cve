@@ -2,7 +2,7 @@ id: unitechpay_paiements_mobile_money-d8cacd78-df1d-4c63-b051-3e02c45671cd
 
 info:
   name: >
-    UnitechPay <= 1.0.2 - Missing Authorization
+    UnitechPay <= 1.0.6.3 - Missing Authorization
   author: topscoder
   severity: high
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 1.0.2')
+          - compare_versions(version, '<= 1.0.6.3')
