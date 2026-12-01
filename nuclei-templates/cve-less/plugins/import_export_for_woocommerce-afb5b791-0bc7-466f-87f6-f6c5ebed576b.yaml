@@ -2,7 +2,7 @@ id: import_export_for_woocommerce-afb5b791-0bc7-466f-87f6-f6c5ebed576b
 
 info:
   name: >
-    Import Export For WooCommerce <= 1.6.1 - Authenticated (Subscriber+) Arbitrary File Upload
+    Import Export For WooCommerce <= 1.6.2 - Authenticated (Subscriber+) Arbitrary File Upload
   author: topscoder
   severity: low
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 1.6.1')
+          - compare_versions(version, '<= 1.6.2')
