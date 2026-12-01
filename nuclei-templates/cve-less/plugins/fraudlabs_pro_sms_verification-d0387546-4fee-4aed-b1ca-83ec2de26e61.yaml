@@ -2,7 +2,7 @@ id: fraudlabs_pro_sms_verification-d0387546-4fee-4aed-b1ca-83ec2de26e61
 
 info:
   name: >
-    FraudLabs Pro SMS Verification <= 1.12.1 - Missing Authorization to Unauthenticated Arbitrary SMS Sending
+    FraudLabs Pro SMS Verification < 1.12.2 - Missing Authorization to Unauthenticated Arbitrary SMS Sending
   author: topscoder
   severity: high
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 1.12.1')
+          - compare_versions(version, '< 1.12.2')
