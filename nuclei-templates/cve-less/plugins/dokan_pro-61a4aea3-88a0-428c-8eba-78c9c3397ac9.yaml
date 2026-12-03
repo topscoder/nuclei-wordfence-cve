@@ -2,7 +2,7 @@ id: dokan_pro-61a4aea3-88a0-428c-8eba-78c9c3397ac9
 
 info:
   name: >
-    Dokan Pro <= 5.0.0 - Unauthenticated Stored Cross-Site Scripting
+    Dokan Pro <= 5.0.6 - Unauthenticated Stored Cross-Site Scripting
   author: topscoder
   severity: high
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 5.0.0')
+          - compare_versions(version, '<= 5.0.6')
