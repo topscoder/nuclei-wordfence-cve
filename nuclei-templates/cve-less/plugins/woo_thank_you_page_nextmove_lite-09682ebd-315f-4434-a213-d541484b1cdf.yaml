@@ -1,0 +1,51 @@
+id: woo_thank_you_page_nextmove_lite-09682ebd-315f-4434-a213-d541484b1cdf
+
+info:
+  name: >
+    NextMove Lite <= 2.24.0 - Insecure Direct Object Reference to Unauthenticated Sensitive Information Disclosure via 'klarna_order', 'order-received'/'sid' Parameters
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/09682ebd-315f-4434-a213-d541484b1cdf?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/woo-thank-you-page-nextmove-lite/"
+    google-query: inurl:"/wp-content/plugins/woo-thank-you-page-nextmove-lite/"
+    shodan-query: 'http.html:"wp-content/plugins/woo-thank-you-page-nextmove-lite/"'
+  tags: cve,wordpress,wp-plugin,woo-thank-you-page-nextmove-lite,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/woo-thank-you-page-nextmove-lite/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "woo-thank-you-page-nextmove-lite"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.24.0')
