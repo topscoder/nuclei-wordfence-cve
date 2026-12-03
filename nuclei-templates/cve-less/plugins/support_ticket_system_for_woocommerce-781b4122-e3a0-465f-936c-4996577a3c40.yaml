@@ -2,7 +2,7 @@ id: support_ticket_system_for_woocommerce-781b4122-e3a0-465f-936c-4996577a3c40
 
 info:
   name: >
-    Helpdesk Support Ticket System for WooCommerce <= 2.1.0 - Unauthenticated Arbitrary File Upload
+    Helpdesk Support Ticket System for WooCommerce <= 3.0.1 - Unauthenticated Arbitrary File Upload
   author: topscoder
   severity: critical
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 2.1.0')
+          - compare_versions(version, '<= 3.0.1')
