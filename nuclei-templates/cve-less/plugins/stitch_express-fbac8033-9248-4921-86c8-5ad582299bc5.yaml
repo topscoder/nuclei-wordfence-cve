@@ -2,7 +2,7 @@ id: stitch_express-fbac8033-9248-4921-86c8-5ad582299bc5
 
 info:
   name: >
-    Stitch Express <= 1.9.1 - Missing Authorization
+    Stitch Express <= 1.9.4 - Missing Authorization
   author: topscoder
   severity: high
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 1.9.1')
+          - compare_versions(version, '<= 1.9.4')
