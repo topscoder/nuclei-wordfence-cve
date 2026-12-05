@@ -2,7 +2,7 @@ id: updraftplus-9baaa0d8-ecdc-4bf9-948e-86dcdd0f5954
 
 info:
   name: >
-    UpdraftPlus (Free & Pro) <= 2.26.16.25 - Authenticated (Subscriber+) SQL Injection to Privilege Escalation
+    UpdraftPlus (Free & Pro) < 2.26.16.0 - Authenticated (Subscriber+) SQL Injection to Privilege Escalation
   author: topscoder
   severity: low
   description: >
