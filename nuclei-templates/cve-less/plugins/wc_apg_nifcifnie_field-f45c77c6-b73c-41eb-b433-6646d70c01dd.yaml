@@ -1,0 +1,51 @@
+id: wc_apg_nifcifnie_field-f45c77c6-b73c-41eb-b433-6646d70c01dd
+
+info:
+  name: >
+    WC <= 4.18.1 - Authenticated (Subscriber+) Stored Cross-Site Scripting via 'billing_nif' Classic-Checkout Field
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/f45c77c6-b73c-41eb-b433-6646d70c01dd?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/wc-apg-nifcifnie-field/"
+    google-query: inurl:"/wp-content/plugins/wc-apg-nifcifnie-field/"
+    shodan-query: 'http.html:"wp-content/plugins/wc-apg-nifcifnie-field/"'
+  tags: cve,wordpress,wp-plugin,wc-apg-nifcifnie-field,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/wc-apg-nifcifnie-field/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "wc-apg-nifcifnie-field"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 4.18.1')
