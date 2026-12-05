@@ -1,0 +1,51 @@
+id: wp_post_views-a8fe1d1a-002f-45b8-a31d-0699269d0349
+
+info:
+  name: >
+    Wp Post Views <= 1.23.5 - Authenticated (Contributor+) Stored Cross-Site Scripting via 'entry_views' Post Meta
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/a8fe1d1a-002f-45b8-a31d-0699269d0349?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/wp-post-views/"
+    google-query: inurl:"/wp-content/plugins/wp-post-views/"
+    shodan-query: 'http.html:"wp-content/plugins/wp-post-views/"'
+  tags: cve,wordpress,wp-plugin,wp-post-views,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/wp-post-views/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "wp-post-views"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 1.23.5')
