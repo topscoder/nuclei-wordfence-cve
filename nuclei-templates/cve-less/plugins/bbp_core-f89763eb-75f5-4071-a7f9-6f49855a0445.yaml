@@ -1,0 +1,51 @@
+id: bbp_core-f89763eb-75f5-4071-a7f9-6f49855a0445
+
+info:
+  name: >
+    Forumax <= 2.5.2 - Authenticated (Subscriber+) Stored Cross-Site Scripting via User Nickname Field
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/f89763eb-75f5-4071-a7f9-6f49855a0445?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/bbp-core/"
+    google-query: inurl:"/wp-content/plugins/bbp-core/"
+    shodan-query: 'http.html:"wp-content/plugins/bbp-core/"'
+  tags: cve,wordpress,wp-plugin,bbp-core,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/bbp-core/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "bbp-core"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.5.2')
