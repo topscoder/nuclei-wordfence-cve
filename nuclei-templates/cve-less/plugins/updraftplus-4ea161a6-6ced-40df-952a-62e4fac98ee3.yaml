@@ -2,7 +2,7 @@ id: updraftplus-4ea161a6-6ced-40df-952a-62e4fac98ee3
 
 info:
   name: >
-    UpdraftPlus (Free & Pro) <= 2.26.16.25 - Unauthenticated Stored Cross-Site Scripting
+    UpdraftPlus (Free & Pro) <= 2.26.15.0 - Unauthenticated Stored Cross-Site Scripting
   author: topscoder
   severity: high
   description: >
