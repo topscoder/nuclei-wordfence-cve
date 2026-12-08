@@ -2,7 +2,7 @@ id: updraftplus-b7c6aefb-fe66-40bb-820d-f27f7c3b35c2
 
 info:
   name: >
-    UpdraftPlus: WP Backup & Migration Plugin <= 1.26.15 and UpdraftPlus Premium <= 2.26.15 - Authenticated (Subscriber+) Second-Order SQL Injection to Remote Code Execution via User Profile Description
+    UpdraftPlus: WP Backup & Migration Plugin <= 1.26.15 and UpdraftPlus Premium <= 2.26.15.0 - Authenticated (Subscriber+) Second-Order SQL Injection to Remote Code Execution via User Profile Description
   author: topscoder
   severity: low
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '>= 2.0.0', '<= 2.26.15')
+          - compare_versions(version, '<= 1.26.15')
