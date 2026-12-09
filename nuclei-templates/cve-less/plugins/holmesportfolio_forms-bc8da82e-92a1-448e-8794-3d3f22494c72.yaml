@@ -1,0 +1,51 @@
+id: holmesportfolio_forms-bc8da82e-92a1-448e-8794-3d3f22494c72
+
+info:
+  name: >
+    HolmesPortfolio Forms – Build Accessible Contact & Multi-step Forms < 1.0.3 - Authenticated (Contributor+) Stored Cross-Site Scripting
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/bc8da82e-92a1-448e-8794-3d3f22494c72?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/holmesportfolio-forms/"
+    google-query: inurl:"/wp-content/plugins/holmesportfolio-forms/"
+    shodan-query: 'http.html:"wp-content/plugins/holmesportfolio-forms/"'
+  tags: cve,wordpress,wp-plugin,holmesportfolio-forms,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/holmesportfolio-forms/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "holmesportfolio-forms"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '< 1.0.3')
