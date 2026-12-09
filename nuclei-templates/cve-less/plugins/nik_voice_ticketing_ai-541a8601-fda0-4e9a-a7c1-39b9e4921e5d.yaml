@@ -1,0 +1,51 @@
+id: nik_voice_ticketing_ai-541a8601-fda0-4e9a-a7c1-39b9e4921e5d
+
+info:
+  name: >
+    Nik Voice Ticketing AI <= 1.2.4 - Unauthenticated Arbitrary File Upload
+  author: topscoder
+  severity: critical
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/541a8601-fda0-4e9a-a7c1-39b9e4921e5d?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/nik-voice-ticketing-ai/"
+    google-query: inurl:"/wp-content/plugins/nik-voice-ticketing-ai/"
+    shodan-query: 'http.html:"wp-content/plugins/nik-voice-ticketing-ai/"'
+  tags: cve,wordpress,wp-plugin,nik-voice-ticketing-ai,critical,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/nik-voice-ticketing-ai/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "nik-voice-ticketing-ai"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 1.2.4')
