@@ -1,0 +1,51 @@
+id: rufous-e12bbaa9-1d2a-484b-8b24-b822574b82e3
+
+info:
+  name: >
+    Rufous < 1.0.92 - Unauthenticated Stored Cross-Site Scripting
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/e12bbaa9-1d2a-484b-8b24-b822574b82e3?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/themes/rufous/"
+    google-query: inurl:"/wp-content/themes/rufous/"
+    shodan-query: 'http.html:"wp-content/themes/rufous/"'
+  tags: cve,wordpress,wp-theme,rufous,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/themes/rufous/style.css"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Version:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "rufous"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '< 1.0.92')
