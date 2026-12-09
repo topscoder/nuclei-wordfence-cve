@@ -1,0 +1,51 @@
+id: product_options_for_woocommerce-b4c98753-1619-4be7-8272-1483fb8bacc7
+
+info:
+  name: >
+    Simple Product Options for WooCommerce < 1.0.2 - Unauthenticated Stored Cross-Site Scripting
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/b4c98753-1619-4be7-8272-1483fb8bacc7?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/product-options-for-woocommerce/"
+    google-query: inurl:"/wp-content/plugins/product-options-for-woocommerce/"
+    shodan-query: 'http.html:"wp-content/plugins/product-options-for-woocommerce/"'
+  tags: cve,wordpress,wp-plugin,product-options-for-woocommerce,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/product-options-for-woocommerce/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "product-options-for-woocommerce"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '< 1.0.2')
