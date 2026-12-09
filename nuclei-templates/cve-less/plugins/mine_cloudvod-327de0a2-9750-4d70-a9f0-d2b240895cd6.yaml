@@ -1,0 +1,51 @@
+id: mine_cloudvod-327de0a2-9750-4d70-a9f0-d2b240895cd6
+
+info:
+  name: >
+    Mine CloudVod <= 2.6.5 - Unauthenticated Authentication Bypass via 'phone' Parameter
+  author: topscoder
+  severity: critical
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/327de0a2-9750-4d70-a9f0-d2b240895cd6?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/mine-cloudvod/"
+    google-query: inurl:"/wp-content/plugins/mine-cloudvod/"
+    shodan-query: 'http.html:"wp-content/plugins/mine-cloudvod/"'
+  tags: cve,wordpress,wp-plugin,mine-cloudvod,critical,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/mine-cloudvod/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "mine-cloudvod"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.6.5')
