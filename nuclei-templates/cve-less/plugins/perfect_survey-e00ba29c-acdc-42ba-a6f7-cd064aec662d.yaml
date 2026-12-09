@@ -2,7 +2,7 @@ id: perfect_survey-e00ba29c-acdc-42ba-a6f7-cd064aec662d
 
 info:
   name: >
-    Perfect Survey <= 1.5.2 - Reflected Cross-Site Scripting
+    Perfect Survey <= 1.5.1 - Reflected Cross-Site Scripting
   author: topscoder
   severity: medium
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 1.5.2')
+          - compare_versions(version, '<= 1.5.1')
