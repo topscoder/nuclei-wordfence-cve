@@ -1,0 +1,51 @@
+id: wp_associate_post_r2-5e1eef46-28c1-4968-a210-f6726fbc5837
+
+info:
+  name: >
+    WP Associate Post R2 < 5.0.3 - Reflected Cross-Site Scripting
+  author: topscoder
+  severity: medium
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/5e1eef46-28c1-4968-a210-f6726fbc5837?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/wp-associate-post-r2/"
+    google-query: inurl:"/wp-content/plugins/wp-associate-post-r2/"
+    shodan-query: 'http.html:"wp-content/plugins/wp-associate-post-r2/"'
+  tags: cve,wordpress,wp-plugin,wp-associate-post-r2,medium,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/wp-associate-post-r2/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "wp-associate-post-r2"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '< 5.0.3')
