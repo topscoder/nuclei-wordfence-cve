@@ -1,0 +1,51 @@
+id: independent_analytics-c99679a3-2d46-45a7-9fed-3612a32c46e3
+
+info:
+  name: >
+    Independent Analytics – WordPress Analytics Plugin <= 2.16.3 - Unauthenticated Arbitrary File Read via 'referrer_url' Parameter
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/c99679a3-2d46-45a7-9fed-3612a32c46e3?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/independent-analytics/"
+    google-query: inurl:"/wp-content/plugins/independent-analytics/"
+    shodan-query: 'http.html:"wp-content/plugins/independent-analytics/"'
+  tags: cve,wordpress,wp-plugin,independent-analytics,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/independent-analytics/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "independent-analytics"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.16.3')
