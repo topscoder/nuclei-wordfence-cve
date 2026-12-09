@@ -1,0 +1,51 @@
+id: tims_nextcloud_sso_oauth2-1e7a1756-7ce4-48c6-ac15-5c1515822c6c
+
+info:
+  name: >
+    Tim’s Nextcloud SSO OAuth2 < 2.1.0 - Unauthenticated Privilege Escalation via Account Takeover
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/1e7a1756-7ce4-48c6-ac15-5c1515822c6c?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/tims-nextcloud-sso-oauth2/"
+    google-query: inurl:"/wp-content/plugins/tims-nextcloud-sso-oauth2/"
+    shodan-query: 'http.html:"wp-content/plugins/tims-nextcloud-sso-oauth2/"'
+  tags: cve,wordpress,wp-plugin,tims-nextcloud-sso-oauth2,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/tims-nextcloud-sso-oauth2/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "tims-nextcloud-sso-oauth2"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '< 2.1.0')
