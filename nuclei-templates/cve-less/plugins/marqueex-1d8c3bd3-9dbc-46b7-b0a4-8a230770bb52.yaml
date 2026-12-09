@@ -1,0 +1,51 @@
+id: marqueex-1d8c3bd3-9dbc-46b7-b0a4-8a230770bb52
+
+info:
+  name: >
+    MarqueeX <= 0.8.0 - Authenticated (Contributor+) Stored Cross-Site Scripting via 'marqueex_heading_tag' Parameter
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/1d8c3bd3-9dbc-46b7-b0a4-8a230770bb52?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/marqueex/"
+    google-query: inurl:"/wp-content/plugins/marqueex/"
+    shodan-query: 'http.html:"wp-content/plugins/marqueex/"'
+  tags: cve,wordpress,wp-plugin,marqueex,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/marqueex/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "marqueex"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 0.8.0')
