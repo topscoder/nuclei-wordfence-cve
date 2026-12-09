@@ -1,0 +1,51 @@
+id: wp_businessdirectory-cd75d23f-bfe4-4cf2-8f4f-03c1ce5d508a
+
+info:
+  name: >
+    WP-BusinessDirectory <= 4.0.2 - Unauthenticated SQL Injection
+  author: topscoder
+  severity: critical
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/cd75d23f-bfe4-4cf2-8f4f-03c1ce5d508a?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/wp-businessdirectory/"
+    google-query: inurl:"/wp-content/plugins/wp-businessdirectory/"
+    shodan-query: 'http.html:"wp-content/plugins/wp-businessdirectory/"'
+  tags: cve,wordpress,wp-plugin,wp-businessdirectory,critical,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/wp-businessdirectory/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "wp-businessdirectory"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 4.0.2')
