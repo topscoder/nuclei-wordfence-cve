@@ -1,0 +1,51 @@
+id: wp_database_backup-6da52c15-342d-4b07-b904-33dd8aada8c4
+
+info:
+  name: >
+    WP Database Backup <= 7.16 - Incorrect Authorization to Authenticated (Administrator+) Remote Code Execution via 'wpdbbkp_upload_site_chunk' and 'wpdbbkp_extract_uploaded_site' AJAX Actions
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/6da52c15-342d-4b07-b904-33dd8aada8c4?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/wp-database-backup/"
+    google-query: inurl:"/wp-content/plugins/wp-database-backup/"
+    shodan-query: 'http.html:"wp-content/plugins/wp-database-backup/"'
+  tags: cve,wordpress,wp-plugin,wp-database-backup,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/wp-database-backup/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "wp-database-backup"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 7.16')
