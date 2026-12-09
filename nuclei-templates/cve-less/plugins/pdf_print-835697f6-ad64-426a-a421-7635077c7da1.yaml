@@ -1,0 +1,51 @@
+id: pdf_print-835697f6-ad64-426a-a421-7635077c7da1
+
+info:
+  name: >
+    PDF & Print by BestWebSoft – WordPress Posts and Pages PDF Generator Plugin <= 2.4.7 - Unauthenticated Information Exposure to Private Post Disclosure
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/835697f6-ad64-426a-a421-7635077c7da1?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/pdf-print/"
+    google-query: inurl:"/wp-content/plugins/pdf-print/"
+    shodan-query: 'http.html:"wp-content/plugins/pdf-print/"'
+  tags: cve,wordpress,wp-plugin,pdf-print,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/pdf-print/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "pdf-print"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.4.7')
