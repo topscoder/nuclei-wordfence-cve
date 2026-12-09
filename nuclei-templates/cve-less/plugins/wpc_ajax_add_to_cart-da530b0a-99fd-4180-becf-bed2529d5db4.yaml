@@ -1,0 +1,51 @@
+id: wpc_ajax_add_to_cart-da530b0a-99fd-4180-becf-bed2529d5db4
+
+info:
+  name: >
+    WPC AJAX Add to Cart for WooCommerce < 2.2.8 - Unauthenticated Stored Cross-Site Scripting
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/da530b0a-99fd-4180-becf-bed2529d5db4?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/wpc-ajax-add-to-cart/"
+    google-query: inurl:"/wp-content/plugins/wpc-ajax-add-to-cart/"
+    shodan-query: 'http.html:"wp-content/plugins/wpc-ajax-add-to-cart/"'
+  tags: cve,wordpress,wp-plugin,wpc-ajax-add-to-cart,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/wpc-ajax-add-to-cart/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "wpc-ajax-add-to-cart"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '< 2.2.8')
