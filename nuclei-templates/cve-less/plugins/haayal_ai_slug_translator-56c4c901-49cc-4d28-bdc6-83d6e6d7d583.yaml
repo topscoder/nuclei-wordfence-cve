@@ -1,0 +1,51 @@
+id: haayal_ai_slug_translator-56c4c901-49cc-4d28-bdc6-83d6e6d7d583
+
+info:
+  name: >
+    Ailo – AI Slug Translator < 1.0.6 - Reflected Cross-Site Scripting
+  author: topscoder
+  severity: medium
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/56c4c901-49cc-4d28-bdc6-83d6e6d7d583?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/haayal-ai-slug-translator/"
+    google-query: inurl:"/wp-content/plugins/haayal-ai-slug-translator/"
+    shodan-query: 'http.html:"wp-content/plugins/haayal-ai-slug-translator/"'
+  tags: cve,wordpress,wp-plugin,haayal-ai-slug-translator,medium,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/haayal-ai-slug-translator/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "haayal-ai-slug-translator"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '< 1.0.6')
