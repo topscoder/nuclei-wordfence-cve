@@ -1,0 +1,51 @@
+id: foodle_for_democracy_poll-196444c8-0bd2-4c44-a739-20daac8da1ad
+
+info:
+  name: >
+    Foodle Add-On for Democracy Poll <= 2.6.1.2 - Unauthenticated SQL Injection
+  author: topscoder
+  severity: critical
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/196444c8-0bd2-4c44-a739-20daac8da1ad?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/foodle-for-democracy-poll/"
+    google-query: inurl:"/wp-content/plugins/foodle-for-democracy-poll/"
+    shodan-query: 'http.html:"wp-content/plugins/foodle-for-democracy-poll/"'
+  tags: cve,wordpress,wp-plugin,foodle-for-democracy-poll,critical,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/foodle-for-democracy-poll/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "foodle-for-democracy-poll"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.6.1.2')
