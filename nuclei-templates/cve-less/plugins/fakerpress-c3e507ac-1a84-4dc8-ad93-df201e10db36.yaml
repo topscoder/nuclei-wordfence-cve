@@ -1,0 +1,51 @@
+id: fakerpress-c3e507ac-1a84-4dc8-ad93-df201e10db36
+
+info:
+  name: >
+    FakerPress <= 0.11.0 - Authenticated (Author+) Arbitrary Media File Deletion to Arbitrary File Deletion via 'meta' Parameter
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/c3e507ac-1a84-4dc8-ad93-df201e10db36?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/fakerpress/"
+    google-query: inurl:"/wp-content/plugins/fakerpress/"
+    shodan-query: 'http.html:"wp-content/plugins/fakerpress/"'
+  tags: cve,wordpress,wp-plugin,fakerpress,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/fakerpress/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "fakerpress"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 0.11.0')
