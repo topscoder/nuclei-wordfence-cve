@@ -1,0 +1,51 @@
+id: wp_user_avatar-823fd48f-c16b-4d2c-bd65-b17df448fbf1
+
+info:
+  name: >
+    ProfilePress <= 4.18.1 - Missing Authorization to Unauthenticated Arbitrary Attachment Deletion via eup_avatar Upload on 'eup_submit' Front-End Handler
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/823fd48f-c16b-4d2c-bd65-b17df448fbf1?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/wp-user-avatar/"
+    google-query: inurl:"/wp-content/plugins/wp-user-avatar/"
+    shodan-query: 'http.html:"wp-content/plugins/wp-user-avatar/"'
+  tags: cve,wordpress,wp-plugin,wp-user-avatar,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/wp-user-avatar/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "wp-user-avatar"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 4.18.1')
