@@ -1,0 +1,51 @@
+id: dori_chatbot-57757ec9-1285-4a5a-8b9a-f384d28d1945
+
+info:
+  name: >
+    Dori Chatbot <= 3.7.3 - Cross-Site Request Forgery to Privilege Escalation
+  author: topscoder
+  severity: medium
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/57757ec9-1285-4a5a-8b9a-f384d28d1945?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/dori-chatbot/"
+    google-query: inurl:"/wp-content/plugins/dori-chatbot/"
+    shodan-query: 'http.html:"wp-content/plugins/dori-chatbot/"'
+  tags: cve,wordpress,wp-plugin,dori-chatbot,medium,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/dori-chatbot/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "dori-chatbot"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 3.7.3')
