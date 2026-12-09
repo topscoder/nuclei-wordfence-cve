@@ -1,0 +1,51 @@
+id: social_news_center-1783264e-a869-497e-89ad-2d949041e0fe
+
+info:
+  name: >
+    Social News Center <= 0.0.8 - Missing Authorization to Unauthenticated Instagram Credentials Update
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/1783264e-a869-497e-89ad-2d949041e0fe?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/social-news-center/"
+    google-query: inurl:"/wp-content/plugins/social-news-center/"
+    shodan-query: 'http.html:"wp-content/plugins/social-news-center/"'
+  tags: cve,wordpress,wp-plugin,social-news-center,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/social-news-center/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "social-news-center"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 0.0.8')
