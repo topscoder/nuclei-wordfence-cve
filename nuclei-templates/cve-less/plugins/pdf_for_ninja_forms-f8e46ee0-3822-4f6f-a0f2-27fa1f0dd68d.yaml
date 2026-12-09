@@ -1,0 +1,51 @@
+id: pdf_for_ninja_forms-f8e46ee0-3822-4f6f-a0f2-27fa1f0dd68d
+
+info:
+  name: >
+    PDF for Ninja Forms + Drag and Drop Template Builder <= 7.2.0 - Unauthenticated Deserialization of Untrusted Data to Arbitrary File Deletion via Ninja Forms Paragraph Field Value
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/f8e46ee0-3822-4f6f-a0f2-27fa1f0dd68d?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/pdf-for-ninja-forms/"
+    google-query: inurl:"/wp-content/plugins/pdf-for-ninja-forms/"
+    shodan-query: 'http.html:"wp-content/plugins/pdf-for-ninja-forms/"'
+  tags: cve,wordpress,wp-plugin,pdf-for-ninja-forms,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/pdf-for-ninja-forms/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "pdf-for-ninja-forms"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 7.2.0')
