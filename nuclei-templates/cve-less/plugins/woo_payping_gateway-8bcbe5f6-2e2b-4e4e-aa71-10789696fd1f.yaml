@@ -1,0 +1,51 @@
+id: woo_payping_gateway-8bcbe5f6-2e2b-4e4e-aa71-10789696fd1f
+
+info:
+  name: >
+    PayPing Gateway For Woocommerce <= 4.8.0 - Missing Authorization to Unauthenticated Order Meta Modification via 'data' and 'wc_order' Parameters
+  author: topscoder
+  severity: high
+  description: >
+    The PayPing Gateway For Woocommerce plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check and missing authenticity verification on the Return_from_payping_Gateway() function registered on the public woocommerce_api_wc_payping hook in versions up to, and including, 4.8.0. The handler accepts an attacker-chosen wc_order from $_REQUEST and persists the attacker-supplied paymentRefId JSON field into the order's _payping_refid meta BEFORE validating the clientRefId, status, and paymentCode/amount. This makes it possible for unauthenticated attackers to overwrite the stored gateway reference id of arbitrary WooCommerce orders (identified only by sequential order id) and to inject fabricated 'cancelled' and 'error' events into the merchant's order panel, corrupting order records and poisoning the admin 're-check payment' recovery flow which later sends the attacker-controlled refid to the PayPing verify API.
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/8bcbe5f6-2e2b-4e4e-aa71-10789696fd1f?source=api-prod
+  classification:
+    cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N
+    cvss-score: 5.3
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/woo-payping-gateway/"
+    google-query: inurl:"/wp-content/plugins/woo-payping-gateway/"
+    shodan-query: 'http.html:"wp-content/plugins/woo-payping-gateway/"'
+  tags: cve,wordpress,wp-plugin,woo-payping-gateway,high,production
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/woo-payping-gateway/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "woo-payping-gateway"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 4.8.0')
