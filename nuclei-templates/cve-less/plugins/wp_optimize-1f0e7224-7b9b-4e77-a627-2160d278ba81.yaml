@@ -1,0 +1,51 @@
+id: wp_optimize-1f0e7224-7b9b-4e77-a627-2160d278ba81
+
+info:
+  name: >
+    WP-Optimize <= 4.7.1 - Unauthenticated Stored Cross-Site Scripting via HTTP User-Agent Header
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/1f0e7224-7b9b-4e77-a627-2160d278ba81?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/wp-optimize/"
+    google-query: inurl:"/wp-content/plugins/wp-optimize/"
+    shodan-query: 'http.html:"wp-content/plugins/wp-optimize/"'
+  tags: cve,wordpress,wp-plugin,wp-optimize,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/wp-optimize/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "wp-optimize"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 4.7.1')
