@@ -1,0 +1,51 @@
+id: wp_database_backup-77879124-5fda-47f8-9d2a-cd29a544bb2f
+
+info:
+  name: >
+    WP Database Backup <= 7.16 - Unauthenticated SQL Injection via 'billing_city' Parameter
+  author: topscoder
+  severity: critical
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/77879124-5fda-47f8-9d2a-cd29a544bb2f?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/wp-database-backup/"
+    google-query: inurl:"/wp-content/plugins/wp-database-backup/"
+    shodan-query: 'http.html:"wp-content/plugins/wp-database-backup/"'
+  tags: cve,wordpress,wp-plugin,wp-database-backup,critical,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/wp-database-backup/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "wp-database-backup"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 7.16')
