@@ -1,0 +1,51 @@
+id: essential_blocks-8cc79791-0a5a-4ac1-9224-4b6294e05d82
+
+info:
+  name: >
+    Gutenberg Essential Blocks – Page Builder for Gutenberg Blocks & Patterns < 6.5.5 - Unauthenticated Stored Cross-Site Scripting
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/8cc79791-0a5a-4ac1-9224-4b6294e05d82?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/essential-blocks/"
+    google-query: inurl:"/wp-content/plugins/essential-blocks/"
+    shodan-query: 'http.html:"wp-content/plugins/essential-blocks/"'
+  tags: cve,wordpress,wp-plugin,essential-blocks,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/essential-blocks/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "essential-blocks"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '< 6.5.5')
