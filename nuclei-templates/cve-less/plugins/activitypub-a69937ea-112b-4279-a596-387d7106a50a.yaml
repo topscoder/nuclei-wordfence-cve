@@ -1,0 +1,51 @@
+id: activitypub-a69937ea-112b-4279-a596-387d7106a50a
+
+info:
+  name: >
+    ActivityPub 8.0.0 - 9.4.3 - Unauthenticated Arbitrary File Upload
+  author: topscoder
+  severity: critical
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/a69937ea-112b-4279-a596-387d7106a50a?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/activitypub/"
+    google-query: inurl:"/wp-content/plugins/activitypub/"
+    shodan-query: 'http.html:"wp-content/plugins/activitypub/"'
+  tags: cve,wordpress,wp-plugin,activitypub,critical,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/activitypub/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "activitypub"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '>= 8.0.0', '<= 9.4.3')
