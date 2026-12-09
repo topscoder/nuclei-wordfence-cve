@@ -1,0 +1,51 @@
+id: optima_express-407cd77c-9f37-474a-b547-967b9d27bb82
+
+info:
+  name: >
+    Optima Express IDX <= 9.0.2 - Reflected Cross-Site Scripting
+  author: topscoder
+  severity: medium
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/407cd77c-9f37-474a-b547-967b9d27bb82?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/optima-express/"
+    google-query: inurl:"/wp-content/plugins/optima-express/"
+    shodan-query: 'http.html:"wp-content/plugins/optima-express/"'
+  tags: cve,wordpress,wp-plugin,optima-express,medium,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/optima-express/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "optima-express"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 9.0.2')
