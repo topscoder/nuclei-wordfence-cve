@@ -1,0 +1,51 @@
+id: freesoul_deactivate_plugins-5afe0ec9-984e-41ac-b557-60703e32e8d4
+
+info:
+  name: >
+    Freesoul Deactivate Plugins <= 2.8.5 - Authenticated (Author+) Stored DOM-Based Cross-Site Scripting via 'post_content' Parameter
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/5afe0ec9-984e-41ac-b557-60703e32e8d4?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/freesoul-deactivate-plugins/"
+    google-query: inurl:"/wp-content/plugins/freesoul-deactivate-plugins/"
+    shodan-query: 'http.html:"wp-content/plugins/freesoul-deactivate-plugins/"'
+  tags: cve,wordpress,wp-plugin,freesoul-deactivate-plugins,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/freesoul-deactivate-plugins/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "freesoul-deactivate-plugins"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.8.5')
