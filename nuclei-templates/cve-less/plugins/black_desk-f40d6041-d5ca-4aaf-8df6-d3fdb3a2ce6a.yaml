@@ -1,0 +1,51 @@
+id: black_desk-f40d6041-d5ca-4aaf-8df6-d3fdb3a2ce6a
+
+info:
+  name: >
+    Black-Desk < 1.10.14 - Unauthenticated SQL Injection
+  author: topscoder
+  severity: critical
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/f40d6041-d5ca-4aaf-8df6-d3fdb3a2ce6a?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/black-desk/"
+    google-query: inurl:"/wp-content/plugins/black-desk/"
+    shodan-query: 'http.html:"wp-content/plugins/black-desk/"'
+  tags: cve,wordpress,wp-plugin,black-desk,critical,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/black-desk/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "black-desk"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '< 1.10.14')
