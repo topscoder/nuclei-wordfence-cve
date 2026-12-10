@@ -2,7 +2,7 @@ id: real_estate_listing_realtyna_wpl-6b3e2e25-8e01-4ba1-93aa-875bcd031a3f
 
 info:
   name: >
-    Realtyna Organic IDX plugin + WPL Real Estate <= 5.5.0 - Authenticated (Subscriber+) Arbitrary File Deletion
+    Realtyna Organic IDX plugin + WPL Real Estate <= 5.6.0 - Authenticated (Subscriber+) Arbitrary File Deletion
   author: topscoder
   severity: low
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 5.5.0')
+          - compare_versions(version, '<= 5.6.0')
