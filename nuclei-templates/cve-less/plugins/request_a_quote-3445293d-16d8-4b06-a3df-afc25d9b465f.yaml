@@ -2,7 +2,7 @@ id: request_a_quote-3445293d-16d8-4b06-a3df-afc25d9b465f
 
 info:
   name: >
-    Request a Quote <= 2.5.6 - Unauthenticated Information Exposure
+    Request a Quote < 2.6.0 - Unauthenticated Information Exposure
   author: topscoder
   severity: low
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 2.5.6')
+          - compare_versions(version, '< 2.6.0')
