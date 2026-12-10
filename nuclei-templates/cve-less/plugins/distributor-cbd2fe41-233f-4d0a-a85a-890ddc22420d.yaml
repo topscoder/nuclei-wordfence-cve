@@ -1,0 +1,51 @@
+id: distributor-cbd2fe41-233f-4d0a-a85a-890ddc22420d
+
+info:
+  name: >
+    Distributor < 2.4.0 - Missing Authorization
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/cbd2fe41-233f-4d0a-a85a-890ddc22420d?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/distributor/"
+    google-query: inurl:"/wp-content/plugins/distributor/"
+    shodan-query: 'http.html:"wp-content/plugins/distributor/"'
+  tags: cve,wordpress,wp-plugin,distributor,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/distributor/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "distributor"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '< 2.4.0')
