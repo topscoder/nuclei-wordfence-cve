@@ -2,7 +2,7 @@ id: crowdfundly-eae4eeec-62f8-4a33-98ce-2ef5b516f0c7
 
 info:
   name: >
-    Crowdfundly <= 2.2.2 - Authenticated (Crowdfundly Manager+) Privilege Escalation
+    Crowdfundly < 2.3.0 - Authenticated (Crowdfundly Manager+) Privilege Escalation
   author: topscoder
   severity: low
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 2.2.2')
+          - compare_versions(version, '< 2.3.0')
