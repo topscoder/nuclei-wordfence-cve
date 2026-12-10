@@ -1,0 +1,51 @@
+id: sureforms-fec530d3-e6f5-4eb0-9d9f-e4a35aa582cb
+
+info:
+  name: >
+    SureForms – Contact Form Builder, AI Forms, Payment Form, Survey & Quiz < 2.14.4 - Authenticated (Contributor+) Stored Cross-Site Scripting
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/fec530d3-e6f5-4eb0-9d9f-e4a35aa582cb?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/sureforms/"
+    google-query: inurl:"/wp-content/plugins/sureforms/"
+    shodan-query: 'http.html:"wp-content/plugins/sureforms/"'
+  tags: cve,wordpress,wp-plugin,sureforms,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/sureforms/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "sureforms"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '< 2.14.4')
