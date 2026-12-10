@@ -1,0 +1,51 @@
+id: add_expires_headers-c819fb52-61d1-4cad-8ace-61ea1f299452
+
+info:
+  name: >
+    AEH Speed Optimization: Browser Cache, Optimized Minify, Lazy Loading & Image Optimization <= 3.4.0 - Unauthenticated Stored Cross-Site Scripting via WooCommerce Product Review Comment
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/c819fb52-61d1-4cad-8ace-61ea1f299452?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/add-expires-headers/"
+    google-query: inurl:"/wp-content/plugins/add-expires-headers/"
+    shodan-query: 'http.html:"wp-content/plugins/add-expires-headers/"'
+  tags: cve,wordpress,wp-plugin,add-expires-headers,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/add-expires-headers/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "add-expires-headers"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 3.4.0')
