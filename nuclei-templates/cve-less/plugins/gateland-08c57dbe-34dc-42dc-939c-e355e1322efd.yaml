@@ -1,0 +1,51 @@
+id: gateland-08c57dbe-34dc-42dc-939c-e355e1322efd
+
+info:
+  name: >
+    gateland <= 2.5.2 - Unauthenticated Payment Callback Forgery
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/08c57dbe-34dc-42dc-939c-e355e1322efd?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/gateland/"
+    google-query: inurl:"/wp-content/plugins/gateland/"
+    shodan-query: 'http.html:"wp-content/plugins/gateland/"'
+  tags: cve,wordpress,wp-plugin,gateland,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/gateland/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "gateland"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.5.2')
