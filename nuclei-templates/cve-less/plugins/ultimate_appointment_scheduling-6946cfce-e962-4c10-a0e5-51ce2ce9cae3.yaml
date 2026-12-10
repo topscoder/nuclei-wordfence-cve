@@ -1,0 +1,51 @@
+id: ultimate_appointment_scheduling-6946cfce-e962-4c10-a0e5-51ce2ce9cae3
+
+info:
+  name: >
+    Ultimate Appointment Booking & Scheduling <= 2.2.12 - Missing Authorization to Unauthenticated Arbitrary Appointment Modification
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/6946cfce-e962-4c10-a0e5-51ce2ce9cae3?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/ultimate-appointment-scheduling/"
+    google-query: inurl:"/wp-content/plugins/ultimate-appointment-scheduling/"
+    shodan-query: 'http.html:"wp-content/plugins/ultimate-appointment-scheduling/"'
+  tags: cve,wordpress,wp-plugin,ultimate-appointment-scheduling,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/ultimate-appointment-scheduling/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "ultimate-appointment-scheduling"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.2.12')
