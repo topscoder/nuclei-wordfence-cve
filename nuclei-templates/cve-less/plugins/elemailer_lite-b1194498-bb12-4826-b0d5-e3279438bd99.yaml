@@ -1,0 +1,51 @@
+id: elemailer_lite-b1194498-bb12-4826-b0d5-e3279438bd99
+
+info:
+  name: >
+    Elemailer Lite <= 2.8.1 - Authenticated (Author+) Stored Cross-Site Scripting via Attachment 'post_title'
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/b1194498-bb12-4826-b0d5-e3279438bd99?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/elemailer-lite/"
+    google-query: inurl:"/wp-content/plugins/elemailer-lite/"
+    shodan-query: 'http.html:"wp-content/plugins/elemailer-lite/"'
+  tags: cve,wordpress,wp-plugin,elemailer-lite,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/elemailer-lite/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "elemailer-lite"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.8.1')
