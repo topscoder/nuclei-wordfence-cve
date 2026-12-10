@@ -1,0 +1,51 @@
+id: cartasi_x_pay-4ca5ad0e-79ce-4acc-bd4c-45e591da5d3d
+
+info:
+  name: >
+    Nexi XPay < 8.5.0 - Unauthenticated Payment Confirmation Forgery
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/4ca5ad0e-79ce-4acc-bd4c-45e591da5d3d?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/cartasi-x-pay/"
+    google-query: inurl:"/wp-content/plugins/cartasi-x-pay/"
+    shodan-query: 'http.html:"wp-content/plugins/cartasi-x-pay/"'
+  tags: cve,wordpress,wp-plugin,cartasi-x-pay,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/cartasi-x-pay/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "cartasi-x-pay"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '< 8.5.0')
