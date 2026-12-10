@@ -1,0 +1,51 @@
+id: form_block-ebc67a55-be4b-46be-937a-2fb7d396e695
+
+info:
+  name: >
+    Form Block < 1.8.3 - Authenticated (Contributor+) Stored Cross-Site Scripting
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/ebc67a55-be4b-46be-937a-2fb7d396e695?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/form-block/"
+    google-query: inurl:"/wp-content/plugins/form-block/"
+    shodan-query: 'http.html:"wp-content/plugins/form-block/"'
+  tags: cve,wordpress,wp-plugin,form-block,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/form-block/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "form-block"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '< 1.8.3')
