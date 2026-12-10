@@ -2,7 +2,7 @@ id: food_store-5dabf766-b288-48c1-8e89-f910d7ecf8a8
 
 info:
   name: >
-    Food Store – Online Food Delivery & Pickup <= 1.5.2 - Reflected Cross-Site Scripting
+    Food Store – Online Food Delivery & Pickup <= 1.5.5 - Reflected Cross-Site Scripting
   author: topscoder
   severity: medium
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 1.5.2')
+          - compare_versions(version, '<= 1.5.5')
