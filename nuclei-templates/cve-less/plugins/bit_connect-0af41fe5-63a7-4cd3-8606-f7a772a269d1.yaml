@@ -1,0 +1,51 @@
+id: bit_connect-0af41fe5-63a7-4cd3-8606-f7a772a269d1
+
+info:
+  name: >
+    Bit Connect – Community, Discussion Forum, Feedback & Roadmap <= 1.2.0 - Missing Authorization to Authenticated (Custom+) Arbitrary Attachment Deletion
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/0af41fe5-63a7-4cd3-8606-f7a772a269d1?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/bit-connect/"
+    google-query: inurl:"/wp-content/plugins/bit-connect/"
+    shodan-query: 'http.html:"wp-content/plugins/bit-connect/"'
+  tags: cve,wordpress,wp-plugin,bit-connect,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/bit-connect/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "bit-connect"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 1.2.0')
