@@ -2,7 +2,7 @@ id: youtube_showcase-7d3e9909-54ce-43f0-8e75-27e3a61817c9
 
 info:
   name: >
-    Video Gallery – YouTube Gallery, Playlist & Video Grid <= 4.1.0 - Unauthenticated Stored Cross-Site Scripting
+    Video Gallery – YouTube Gallery, Playlist & Video Grid <= 4.1.2 - Unauthenticated Stored Cross-Site Scripting
   author: topscoder
   severity: high
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 4.1.0')
+          - compare_versions(version, '<= 4.1.2')
