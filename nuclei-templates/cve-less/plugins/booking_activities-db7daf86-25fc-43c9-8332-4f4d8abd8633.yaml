@@ -1,0 +1,51 @@
+id: booking_activities-db7daf86-25fc-43c9-8332-4f4d8abd8633
+
+info:
+  name: >
+    Booking Activities < 1.19.10 - Unauthenticated Arbitrary Shortcode Injection
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/db7daf86-25fc-43c9-8332-4f4d8abd8633?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/booking-activities/"
+    google-query: inurl:"/wp-content/plugins/booking-activities/"
+    shodan-query: 'http.html:"wp-content/plugins/booking-activities/"'
+  tags: cve,wordpress,wp-plugin,booking-activities,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/booking-activities/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "booking-activities"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '< 1.19.10')
