@@ -1,0 +1,51 @@
+id: cfdb_form_notifier-c7c31448-76c9-4d70-8226-34ff91d7f540
+
+info:
+  name: >
+    CFDB Form Notifier <= 2.5.2 - Unauthenticated Arbitrary File Deletion via CF7 Form Field Value
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/c7c31448-76c9-4d70-8226-34ff91d7f540?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/cfdb-form-notifier/"
+    google-query: inurl:"/wp-content/plugins/cfdb-form-notifier/"
+    shodan-query: 'http.html:"wp-content/plugins/cfdb-form-notifier/"'
+  tags: cve,wordpress,wp-plugin,cfdb-form-notifier,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/cfdb-form-notifier/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "cfdb-form-notifier"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.5.2')
