@@ -1,0 +1,51 @@
+id: tier_pricing_table-0b2b50b2-b142-41e1-83e9-892eb1edc7bf
+
+info:
+  name: >
+    Tiered Pricing Table for WooCommerce <= 8.3.1 - Authenticated (Contributor+) Local File Inclusion via 'table_style' Shortcode Attribute
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/0b2b50b2-b142-41e1-83e9-892eb1edc7bf?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/tier-pricing-table/"
+    google-query: inurl:"/wp-content/plugins/tier-pricing-table/"
+    shodan-query: 'http.html:"wp-content/plugins/tier-pricing-table/"'
+  tags: cve,wordpress,wp-plugin,tier-pricing-table,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/tier-pricing-table/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "tier-pricing-table"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 8.3.1')
