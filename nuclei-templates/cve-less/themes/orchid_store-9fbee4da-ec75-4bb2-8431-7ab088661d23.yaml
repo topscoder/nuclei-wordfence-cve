@@ -2,7 +2,7 @@ id: orchid_store-9fbee4da-ec75-4bb2-8431-7ab088661d23
 
 info:
   name: >
-    Orchid Store <= 1.5.15 - Missing Authorization
+    Orchid Store <= 1.5.17 - Missing Authorization
   author: topscoder
   severity: high
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 1.5.15')
+          - compare_versions(version, '<= 1.5.17')
