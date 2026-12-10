@@ -1,0 +1,51 @@
+id: ajaxify-a3a5c728-f1e8-4abc-8728-650cd390010a
+
+info:
+  name: >
+    Ajaxify WordPress <= 1.0 - Cross-Site Request Forgery to Arbitrary File Upload via 'aj-id' Settings Page
+  author: topscoder
+  severity: medium
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/a3a5c728-f1e8-4abc-8728-650cd390010a?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/ajaxify/"
+    google-query: inurl:"/wp-content/plugins/ajaxify/"
+    shodan-query: 'http.html:"wp-content/plugins/ajaxify/"'
+  tags: cve,wordpress,wp-plugin,ajaxify,medium,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/ajaxify/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "ajaxify"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 1.0')
