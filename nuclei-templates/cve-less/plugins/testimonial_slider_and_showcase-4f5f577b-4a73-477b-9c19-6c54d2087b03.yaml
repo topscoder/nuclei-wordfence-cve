@@ -1,0 +1,51 @@
+id: testimonial_slider_and_showcase-4f5f577b-4a73-477b-9c19-6c54d2087b03
+
+info:
+  name: >
+    Testimonial – Testimonial Slider and Showcase Plugin < 3.0.5 - Unauthenticated Stored Cross-Site Scripting
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/4f5f577b-4a73-477b-9c19-6c54d2087b03?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/testimonial-slider-and-showcase/"
+    google-query: inurl:"/wp-content/plugins/testimonial-slider-and-showcase/"
+    shodan-query: 'http.html:"wp-content/plugins/testimonial-slider-and-showcase/"'
+  tags: cve,wordpress,wp-plugin,testimonial-slider-and-showcase,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/testimonial-slider-and-showcase/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "testimonial-slider-and-showcase"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '< 3.0.5')
