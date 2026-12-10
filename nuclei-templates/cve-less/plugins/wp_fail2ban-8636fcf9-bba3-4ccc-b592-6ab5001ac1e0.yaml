@@ -1,0 +1,51 @@
+id: wp_fail2ban-8636fcf9-bba3-4ccc-b592-6ab5001ac1e0
+
+info:
+  name: >
+    WP fail2ban <= 5.4.2 - Unauthenticated Stored Cross-Site Scripting via 'purchased_plan' Parameter via Freemius Purchase-Completed Branch
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/8636fcf9-bba3-4ccc-b592-6ab5001ac1e0?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/wp-fail2ban/"
+    google-query: inurl:"/wp-content/plugins/wp-fail2ban/"
+    shodan-query: 'http.html:"wp-content/plugins/wp-fail2ban/"'
+  tags: cve,wordpress,wp-plugin,wp-fail2ban,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/wp-fail2ban/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "wp-fail2ban"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 5.4.2')
