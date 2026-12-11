@@ -1,0 +1,51 @@
+id: location_weather-311b49aa-a7b6-4afa-9ae5-a1f6d2b546b2
+
+info:
+  name: >
+    Location Weather <= 3.1.2 - Authenticated (Contributor+) Local File Inclusion via 'blockName' Block Attribute
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/311b49aa-a7b6-4afa-9ae5-a1f6d2b546b2?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/location-weather/"
+    google-query: inurl:"/wp-content/plugins/location-weather/"
+    shodan-query: 'http.html:"wp-content/plugins/location-weather/"'
+  tags: cve,wordpress,wp-plugin,location-weather,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/location-weather/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "location-weather"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 3.1.2')
