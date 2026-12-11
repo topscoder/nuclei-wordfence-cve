@@ -1,0 +1,51 @@
+id: error_log_viewer-678ee169-ee90-446e-af70-d210173e35b6
+
+info:
+  name: >
+    Error Log Viewer by BestWebSoft <= 1.1.8 - Unauthenticated Stored Cross-Site Scripting via PHP Error Log Content
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/678ee169-ee90-446e-af70-d210173e35b6?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/error-log-viewer/"
+    google-query: inurl:"/wp-content/plugins/error-log-viewer/"
+    shodan-query: 'http.html:"wp-content/plugins/error-log-viewer/"'
+  tags: cve,wordpress,wp-plugin,error-log-viewer,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/error-log-viewer/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "error-log-viewer"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 1.1.8')
