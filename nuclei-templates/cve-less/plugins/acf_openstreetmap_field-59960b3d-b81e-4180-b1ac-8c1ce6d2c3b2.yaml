@@ -1,0 +1,51 @@
+id: acf_openstreetmap_field-59960b3d-b81e-4180-b1ac-8c1ce6d2c3b2
+
+info:
+  name: >
+    ACF OpenStreetMap Field <= 1.6.1 - Authenticated (Subscriber+) Stored Cross-Site Scripting via Marker Label
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/59960b3d-b81e-4180-b1ac-8c1ce6d2c3b2?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/acf-openstreetmap-field/"
+    google-query: inurl:"/wp-content/plugins/acf-openstreetmap-field/"
+    shodan-query: 'http.html:"wp-content/plugins/acf-openstreetmap-field/"'
+  tags: cve,wordpress,wp-plugin,acf-openstreetmap-field,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/acf-openstreetmap-field/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "acf-openstreetmap-field"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 1.6.1')
