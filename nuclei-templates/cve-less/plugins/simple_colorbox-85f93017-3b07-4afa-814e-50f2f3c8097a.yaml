@@ -1,0 +1,51 @@
+id: simple_colorbox-85f93017-3b07-4afa-814e-50f2f3c8097a
+
+info:
+  name: >
+    Simple Colorbox <= 1.6.3 - Unauthenticated Stored DOM-Based Cross-Site Scripting
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/85f93017-3b07-4afa-814e-50f2f3c8097a?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/simple-colorbox/"
+    google-query: inurl:"/wp-content/plugins/simple-colorbox/"
+    shodan-query: 'http.html:"wp-content/plugins/simple-colorbox/"'
+  tags: cve,wordpress,wp-plugin,simple-colorbox,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/simple-colorbox/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "simple-colorbox"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 1.6.3')
