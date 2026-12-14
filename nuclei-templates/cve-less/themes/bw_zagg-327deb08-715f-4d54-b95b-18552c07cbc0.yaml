@@ -2,7 +2,7 @@ id: bw_zagg-327deb08-715f-4d54-b95b-18552c07cbc0
 
 info:
   name: >
-    Zagg - Electronics & Accessories WooCommerce WordPress Theme <= 1.4.1 - Unauthenticated Local File Inclusion
+    Zagg - Electronics & Accessories WooCommerce WordPress Theme < 1.8.4 - Unauthenticated Local File Inclusion
   author: topscoder
   severity: critical
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 1.4.1')
+          - compare_versions(version, '< 1.8.4')
