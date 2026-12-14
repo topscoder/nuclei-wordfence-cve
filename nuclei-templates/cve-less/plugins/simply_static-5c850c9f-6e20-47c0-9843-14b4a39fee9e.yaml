@@ -1,0 +1,51 @@
+id: simply_static-5c850c9f-6e20-47c0-9843-14b4a39fee9e
+
+info:
+  name: >
+    Simply Static <= 3.9.5 - Unauthenticated Stored Cross-Site Scripting via Comment Content via HTML-Comment Entity Smuggling
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/5c850c9f-6e20-47c0-9843-14b4a39fee9e?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/simply-static/"
+    google-query: inurl:"/wp-content/plugins/simply-static/"
+    shodan-query: 'http.html:"wp-content/plugins/simply-static/"'
+  tags: cve,wordpress,wp-plugin,simply-static,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/simply-static/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "simply-static"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 3.9.5')
