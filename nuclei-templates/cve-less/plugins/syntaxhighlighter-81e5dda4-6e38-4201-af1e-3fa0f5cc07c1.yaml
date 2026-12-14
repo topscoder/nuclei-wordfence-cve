@@ -1,0 +1,51 @@
+id: syntaxhighlighter-81e5dda4-6e38-4201-af1e-3fa0f5cc07c1
+
+info:
+  name: >
+    SyntaxHighlighter Evolved <= 3.7.6 - Unauthenticated Stored Cross-Site Scripting via Comment Content
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/81e5dda4-6e38-4201-af1e-3fa0f5cc07c1?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/syntaxhighlighter/"
+    google-query: inurl:"/wp-content/plugins/syntaxhighlighter/"
+    shodan-query: 'http.html:"wp-content/plugins/syntaxhighlighter/"'
+  tags: cve,wordpress,wp-plugin,syntaxhighlighter,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/syntaxhighlighter/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "syntaxhighlighter"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 3.7.6')
