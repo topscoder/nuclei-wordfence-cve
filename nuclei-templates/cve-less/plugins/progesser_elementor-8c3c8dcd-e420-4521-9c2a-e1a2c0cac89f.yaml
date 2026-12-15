@@ -1,0 +1,51 @@
+id: progesser_elementor-8c3c8dcd-e420-4521-9c2a-e1a2c0cac89f
+
+info:
+  name: >
+    merkulove Plugins <= (Various Versions) - Missing Authorization to Authenticated (Subscriber+) Settings Export and Import
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/8c3c8dcd-e420-4521-9c2a-e1a2c0cac89f?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/progesser-elementor/"
+    google-query: inurl:"/wp-content/plugins/progesser-elementor/"
+    shodan-query: 'http.html:"wp-content/plugins/progesser-elementor/"'
+  tags: cve,wordpress,wp-plugin,progesser-elementor,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/progesser-elementor/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "progesser-elementor"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 1.0.5')
