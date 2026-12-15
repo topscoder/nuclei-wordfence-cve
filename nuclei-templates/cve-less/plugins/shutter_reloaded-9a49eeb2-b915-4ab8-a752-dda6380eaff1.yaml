@@ -1,0 +1,51 @@
+id: shutter_reloaded-9a49eeb2-b915-4ab8-a752-dda6380eaff1
+
+info:
+  name: >
+    Shutter Reloaded <= 2.6 - Unauthenticated Stored DOM-Based Cross-Site Scripting via Image Link Title Attribute in Comments
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/9a49eeb2-b915-4ab8-a752-dda6380eaff1?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/shutter-reloaded/"
+    google-query: inurl:"/wp-content/plugins/shutter-reloaded/"
+    shodan-query: 'http.html:"wp-content/plugins/shutter-reloaded/"'
+  tags: cve,wordpress,wp-plugin,shutter-reloaded,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/shutter-reloaded/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "shutter-reloaded"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.6')
