@@ -1,0 +1,51 @@
+id: platnosci_online_blue_media-1ca80acb-dd43-4991-b5d2-f7f86188a1fa
+
+info:
+  name: >
+    Autopay <= 5.1.1 - Unauthenticated Insecure Direct Object Reference
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/1ca80acb-dd43-4991-b5d2-f7f86188a1fa?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/platnosci-online-blue-media/"
+    google-query: inurl:"/wp-content/plugins/platnosci-online-blue-media/"
+    shodan-query: 'http.html:"wp-content/plugins/platnosci-online-blue-media/"'
+  tags: cve,wordpress,wp-plugin,platnosci-online-blue-media,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/platnosci-online-blue-media/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "platnosci-online-blue-media"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 5.1.1')
