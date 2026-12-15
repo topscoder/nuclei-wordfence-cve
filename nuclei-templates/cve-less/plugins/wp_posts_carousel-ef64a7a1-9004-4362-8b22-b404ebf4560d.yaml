@@ -1,0 +1,51 @@
+id: wp_posts_carousel-ef64a7a1-9004-4362-8b22-b404ebf4560d
+
+info:
+  name: >
+    CCI Posts Carousel All In One < 2.3.1 - Cross-Site Request Forgery
+  author: topscoder
+  severity: medium
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/ef64a7a1-9004-4362-8b22-b404ebf4560d?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/wp-posts-carousel/"
+    google-query: inurl:"/wp-content/plugins/wp-posts-carousel/"
+    shodan-query: 'http.html:"wp-content/plugins/wp-posts-carousel/"'
+  tags: cve,wordpress,wp-plugin,wp-posts-carousel,medium,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/wp-posts-carousel/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "wp-posts-carousel"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '< 2.3.1')
