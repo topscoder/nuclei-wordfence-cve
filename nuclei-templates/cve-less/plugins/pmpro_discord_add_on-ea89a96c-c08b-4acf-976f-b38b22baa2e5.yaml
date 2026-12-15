@@ -1,0 +1,51 @@
+id: pmpro_discord_add_on-ea89a96c-c08b-4acf-976f-b38b22baa2e5
+
+info:
+  name: >
+    Discord Add-on for Paid Memberships Pro <= 2.0.1 - Authenticated (Subscriber+) Insecure Direct Object Reference
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/ea89a96c-c08b-4acf-976f-b38b22baa2e5?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/pmpro-discord-add-on/"
+    google-query: inurl:"/wp-content/plugins/pmpro-discord-add-on/"
+    shodan-query: 'http.html:"wp-content/plugins/pmpro-discord-add-on/"'
+  tags: cve,wordpress,wp-plugin,pmpro-discord-add-on,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/pmpro-discord-add-on/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "pmpro-discord-add-on"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.0.1')
