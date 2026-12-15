@@ -2,7 +2,7 @@ id: w3sc_elementor_to_zoho-b99ba627-1d24-4be1-a4db-ff39354526f2
 
 info:
   name: >
-    W3SC Elementor to Zoho CRM <= 2.2.0 - Cross-Site Request Forgery to Settings Update
+    W3SC Elementor to Zoho CRM <= 2.2.1 - Cross-Site Request Forgery to Settings Update
   author: topscoder
   severity: medium
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 2.2.0')
+          - compare_versions(version, '<= 2.2.1')
