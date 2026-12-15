@@ -2,7 +2,7 @@ id: tutor_lms_elementor_addons-8a276a3e-12c3-4af7-9eb8-a25d20563de7
 
 info:
   name: >
-    Tutor LMS Elementor Addons <= 4.0.0 - Missing Authorization to Authenticated (Subscriber+) Tutor LMS and Elementor Plugin Activation
+    Tutor LMS Elementor Addons <= 4.0.1 - Missing Authorization to Authenticated (Subscriber+) Tutor LMS and Elementor Plugin Activation
   author: topscoder
   severity: low
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 4.0.0')
+          - compare_versions(version, '<= 4.0.1')
