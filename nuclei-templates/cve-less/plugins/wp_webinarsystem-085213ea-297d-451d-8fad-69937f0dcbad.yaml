@@ -2,7 +2,7 @@ id: wp_webinarsystem-085213ea-297d-451d-8fad-69937f0dcbad
 
 info:
   name: >
-    WebinarPress <= 1.33.27 - Open Redirect
+    WebinarPress <= 1.33.32 - Open Redirect
   author: topscoder
   severity: low
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 1.33.27')
+          - compare_versions(version, '<= 1.33.32')
