@@ -1,0 +1,51 @@
+id: ai_content_generation-4c12ac11-3de8-4c50-957b-1a43fc1beceb
+
+info:
+  name: >
+    WP Wand <= 2.1.2 - Missing Authorization to Authenticated (Contributor+) Site-Wide Settings & API Key Overwrite via '/wpwand/v1/settings' REST Endpoint
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/4c12ac11-3de8-4c50-957b-1a43fc1beceb?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/ai-content-generation/"
+    google-query: inurl:"/wp-content/plugins/ai-content-generation/"
+    shodan-query: 'http.html:"wp-content/plugins/ai-content-generation/"'
+  tags: cve,wordpress,wp-plugin,ai-content-generation,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/ai-content-generation/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "ai-content-generation"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.1.2')
