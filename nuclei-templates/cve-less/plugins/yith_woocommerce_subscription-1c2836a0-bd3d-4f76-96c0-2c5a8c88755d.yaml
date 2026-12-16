@@ -1,0 +1,51 @@
+id: yith_woocommerce_subscription-1c2836a0-bd3d-4f76-96c0-2c5a8c88755d
+
+info:
+  name: >
+    YITH WooCommerce Subscription <= 4.24.0 - Unauthenticated Stored Cross-Site Scripting via Billing Address First/Last Name via Store API Checkout
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/1c2836a0-bd3d-4f76-96c0-2c5a8c88755d?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/yith-woocommerce-subscription/"
+    google-query: inurl:"/wp-content/plugins/yith-woocommerce-subscription/"
+    shodan-query: 'http.html:"wp-content/plugins/yith-woocommerce-subscription/"'
+  tags: cve,wordpress,wp-plugin,yith-woocommerce-subscription,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/yith-woocommerce-subscription/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "yith-woocommerce-subscription"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 4.24.0')
