@@ -2,7 +2,7 @@ id: wp_optimizer-becbf49b-0384-4c78-a983-2effbfac8dd1
 
 info:
   name: >
-    WP Optimizer <= 2.3.6 - Cross-Site Request Forgery
+    WP Optimizer <= 2.9.7 - Cross-Site Request Forgery
   author: topscoder
   severity: medium
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 2.3.6')
+          - compare_versions(version, '<= 2.9.7')
