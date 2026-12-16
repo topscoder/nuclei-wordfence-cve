@@ -2,7 +2,7 @@ id: apimo-915b7939-5480-4c2e-92e6-41dc65a33784
 
 info:
   name: >
-    Apimo Connector <= 2.6.4 - Missing Authorization
+    Apimo Connector <= 2.6.5.2 - Missing Authorization
   author: topscoder
   severity: high
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 2.6.4')
+          - compare_versions(version, '<= 2.6.5.2')
