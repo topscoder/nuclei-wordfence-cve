@@ -2,7 +2,7 @@ id: popup_builder-0e219ec2-4a85-450c-b82f-5b3c613a2a87
 
 info:
   name: >
-    Popup Builder <= 4.4.6 - Authenticated (Custom+) Stored Cross-Site Scripting
+    Popup Builder < 4.4.9 - Authenticated (Custom+) Stored Cross-Site Scripting
   author: topscoder
   severity: low
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '<= 4.4.6')
+          - compare_versions(version, '< 4.4.9')
