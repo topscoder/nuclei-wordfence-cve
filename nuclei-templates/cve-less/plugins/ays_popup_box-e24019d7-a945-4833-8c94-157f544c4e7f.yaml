@@ -1,0 +1,51 @@
+id: ays_popup_box-e24019d7-a945-4833-8c94-157f544c4e7f
+
+info:
+  name: >
+    Popup box < 6.5.3 - Authenticated (Subscriber+) Arbitrary Script Injection
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/e24019d7-a945-4833-8c94-157f544c4e7f?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/ays-popup-box/"
+    google-query: inurl:"/wp-content/plugins/ays-popup-box/"
+    shodan-query: 'http.html:"wp-content/plugins/ays-popup-box/"'
+  tags: cve,wordpress,wp-plugin,ays-popup-box,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/ays-popup-box/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "ays-popup-box"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '< 6.5.3')
