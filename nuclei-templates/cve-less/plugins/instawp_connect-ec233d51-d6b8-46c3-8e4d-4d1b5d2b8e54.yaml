@@ -1,0 +1,51 @@
+id: instawp_connect-ec233d51-d6b8-46c3-8e4d-4d1b5d2b8e54
+
+info:
+  name: >
+    InstaWP Connect <= 0.1.4.7 - Unauthenticated Privilege Escalation via Administrator Account Takeover
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/ec233d51-d6b8-46c3-8e4d-4d1b5d2b8e54?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/instawp-connect/"
+    google-query: inurl:"/wp-content/plugins/instawp-connect/"
+    shodan-query: 'http.html:"wp-content/plugins/instawp-connect/"'
+  tags: cve,wordpress,wp-plugin,instawp-connect,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/instawp-connect/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "instawp-connect"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 0.1.4.7')
