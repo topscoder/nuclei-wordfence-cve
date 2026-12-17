@@ -2,7 +2,7 @@ id: ce21_suite-5e24feac-1812-45d7-b3c3-27787eed1cf1
 
 info:
   name: >
-    CE21 Suite 2.2.1 - 2.3.1 - Missing Authorization to Unauthenticated Privilege Escalation via Plugin Settings Update
+    CE21 Suite 2.2.1 - 2.3.5 - Missing Authorization to Unauthenticated Privilege Escalation via Plugin Settings Update
   author: topscoder
   severity: high
   description: >
@@ -48,4 +48,4 @@ http:
 
       - type: dsl
         dsl:
-          - compare_versions(version, '>= 2.2.1', '<= 2.3.1')
+          - compare_versions(version, '>= 2.2.1', '<= 2.3.5')
