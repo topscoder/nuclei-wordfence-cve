@@ -1,0 +1,51 @@
+id: advanced_responsive_video_embedder-17a9f2c0-21cc-4ee9-a63b-c9c5cd6eac44
+
+info:
+  name: >
+    Advanced Responsive Video Embedder for Rumble, Odysee, YouTube, Vimeo, Kick … <= 10.9.5 - Authenticated (Custom+) Stored Cross-Site Scripting
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/17a9f2c0-21cc-4ee9-a63b-c9c5cd6eac44?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/advanced-responsive-video-embedder/"
+    google-query: inurl:"/wp-content/plugins/advanced-responsive-video-embedder/"
+    shodan-query: 'http.html:"wp-content/plugins/advanced-responsive-video-embedder/"'
+  tags: cve,wordpress,wp-plugin,advanced-responsive-video-embedder,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/advanced-responsive-video-embedder/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "advanced-responsive-video-embedder"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 10.9.5')
