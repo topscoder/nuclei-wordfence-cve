@@ -1,0 +1,51 @@
+id: backup-4e6f0b13-2446-4f71-a0b3-6ba305452a7f
+
+info:
+  name: >
+    JetBackup – Backup, Restore & Migrate <= 3.1.25.1.4 - Authenticated (Custom+) Path Traversal to Arbitrary File Read and Deletion
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/4e6f0b13-2446-4f71-a0b3-6ba305452a7f?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/backup/"
+    google-query: inurl:"/wp-content/plugins/backup/"
+    shodan-query: 'http.html:"wp-content/plugins/backup/"'
+  tags: cve,wordpress,wp-plugin,backup,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/backup/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "backup"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 3.1.25.1.4')
