@@ -1,0 +1,51 @@
+id: wp_responsive_thumbnail_slider-c11f6b30-164a-4a72-86e4-dbe3fcb945c4
+
+info:
+  name: >
+    Responsive Thumbnail Slider <= 1.1.55 - Unauthenticated Stored Cross-Site Scripting via Comment Author Website URL
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/c11f6b30-164a-4a72-86e4-dbe3fcb945c4?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/wp-responsive-thumbnail-slider/"
+    google-query: inurl:"/wp-content/plugins/wp-responsive-thumbnail-slider/"
+    shodan-query: 'http.html:"wp-content/plugins/wp-responsive-thumbnail-slider/"'
+  tags: cve,wordpress,wp-plugin,wp-responsive-thumbnail-slider,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/wp-responsive-thumbnail-slider/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "wp-responsive-thumbnail-slider"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 1.1.55')
