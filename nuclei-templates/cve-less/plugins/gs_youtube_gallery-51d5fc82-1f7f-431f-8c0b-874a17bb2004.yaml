@@ -1,0 +1,51 @@
+id: gs_youtube_gallery-51d5fc82-1f7f-431f-8c0b-874a17bb2004
+
+info:
+  name: >
+    GS YouTube Gallery – YouTube Channel, Playlist & Video Gallery <= 3.0.6 - Authenticated (Custom+) Sensitive Information Exposure
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/51d5fc82-1f7f-431f-8c0b-874a17bb2004?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/gs-youtube-gallery/"
+    google-query: inurl:"/wp-content/plugins/gs-youtube-gallery/"
+    shodan-query: 'http.html:"wp-content/plugins/gs-youtube-gallery/"'
+  tags: cve,wordpress,wp-plugin,gs-youtube-gallery,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/gs-youtube-gallery/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "gs-youtube-gallery"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 3.0.6')
