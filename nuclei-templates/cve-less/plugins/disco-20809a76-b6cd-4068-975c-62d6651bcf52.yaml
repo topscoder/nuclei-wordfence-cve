@@ -1,0 +1,51 @@
+id: disco-20809a76-b6cd-4068-975c-62d6651bcf52
+
+info:
+  name: >
+    Discount Rules for WooCommerce – Disco | Dynamic Pricing, Conditions, Bulk, Bundle, BOGO < 1.4.36 - Cross-Site Request Forgery to Privilege Escalation
+  author: topscoder
+  severity: medium
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/20809a76-b6cd-4068-975c-62d6651bcf52?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/disco/"
+    google-query: inurl:"/wp-content/plugins/disco/"
+    shodan-query: 'http.html:"wp-content/plugins/disco/"'
+  tags: cve,wordpress,wp-plugin,disco,medium,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/disco/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "disco"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '< 1.4.36')
