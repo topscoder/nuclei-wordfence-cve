@@ -1,0 +1,51 @@
+id: gs_youtube_gallery-3845aabc-8925-45d0-8dac-d3e72e63c6b4
+
+info:
+  name: >
+    GS YouTube Gallery – YouTube Channel, Playlist & Video Gallery <= 3.0.6 - Missing Authorization to Authenticated (Custom+) Settings Update
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/3845aabc-8925-45d0-8dac-d3e72e63c6b4?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/gs-youtube-gallery/"
+    google-query: inurl:"/wp-content/plugins/gs-youtube-gallery/"
+    shodan-query: 'http.html:"wp-content/plugins/gs-youtube-gallery/"'
+  tags: cve,wordpress,wp-plugin,gs-youtube-gallery,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/gs-youtube-gallery/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "gs-youtube-gallery"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 3.0.6')
