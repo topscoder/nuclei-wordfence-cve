@@ -2,9 +2,9 @@ id: paid_member_subscriptions-8db98e71-9b1a-4ed0-be05-da0d60043048
 
 info:
   name: >
-    Paid Membership Subscriptions – Effortless Memberships, Recurring Payments & Content Restriction <= 3.1.5 - Missing Authorization to Unauthenticated Arbitrary Plugin Installation
+    Paid Membership Subscriptions – Effortless Memberships, Recurring Payments & Content Restriction <= 3.1.5 - Unauthenticated Sensitive Information Exposure
   author: topscoder
-  severity: high
+  severity: low
   description: >
     
   reference:
@@ -18,7 +18,7 @@ info:
     fofa-query: "wp-content/plugins/paid-member-subscriptions/"
     google-query: inurl:"/wp-content/plugins/paid-member-subscriptions/"
     shodan-query: 'http.html:"wp-content/plugins/paid-member-subscriptions/"'
-  tags: cve,wordpress,wp-plugin,paid-member-subscriptions,high,candidate
+  tags: cve,wordpress,wp-plugin,paid-member-subscriptions,low,candidate
 
 http:
   - method: GET
