@@ -1,0 +1,51 @@
+id: arraysubs-881648fa-8f20-4d9e-b5fb-15c5429d211b
+
+info:
+  name: >
+    Subscriptions for WooCommerce <= 2.1.4 - Unauthenticated Stored Cross-Site Scripting via Subscription Box Text/Textarea Input
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/881648fa-8f20-4d9e-b5fb-15c5429d211b?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/arraysubs/"
+    google-query: inurl:"/wp-content/plugins/arraysubs/"
+    shodan-query: 'http.html:"wp-content/plugins/arraysubs/"'
+  tags: cve,wordpress,wp-plugin,arraysubs,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/arraysubs/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "arraysubs"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.1.4')
