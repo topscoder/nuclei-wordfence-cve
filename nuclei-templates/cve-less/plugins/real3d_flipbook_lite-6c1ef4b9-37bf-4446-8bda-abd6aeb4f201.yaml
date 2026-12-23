@@ -1,0 +1,51 @@
+id: real3d_flipbook_lite-6c1ef4b9-37bf-4446-8bda-abd6aeb4f201
+
+info:
+  name: >
+    Real3D Flipbook <= 5.9 - Missing Authorization to Authenticated (Contributor+) Arbitrary Options Update via 'id' Parameter
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/6c1ef4b9-37bf-4446-8bda-abd6aeb4f201?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/real3d-flipbook-lite/"
+    google-query: inurl:"/wp-content/plugins/real3d-flipbook-lite/"
+    shodan-query: 'http.html:"wp-content/plugins/real3d-flipbook-lite/"'
+  tags: cve,wordpress,wp-plugin,real3d-flipbook-lite,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/real3d-flipbook-lite/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "real3d-flipbook-lite"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 5.9')
