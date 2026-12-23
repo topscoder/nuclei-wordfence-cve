@@ -1,0 +1,51 @@
+id: url_shortify-3fc06f4e-e8ed-4bba-90cf-cc7dd956f820
+
+info:
+  name: >
+    URL Shortify <= 2.8.0 - Authenticated (Author+) Stored Cross-Site Scripting via 'kc_us_link_data[slug]' Parameter
+  author: topscoder
+  severity: low
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/3fc06f4e-e8ed-4bba-90cf-cc7dd956f820?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/url-shortify/"
+    google-query: inurl:"/wp-content/plugins/url-shortify/"
+    shodan-query: 'http.html:"wp-content/plugins/url-shortify/"'
+  tags: cve,wordpress,wp-plugin,url-shortify,low,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/url-shortify/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "url-shortify"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.8.0')
