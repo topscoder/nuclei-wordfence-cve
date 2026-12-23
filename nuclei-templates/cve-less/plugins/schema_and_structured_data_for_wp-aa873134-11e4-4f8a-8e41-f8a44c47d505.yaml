@@ -1,0 +1,51 @@
+id: schema_and_structured_data_for_wp-aa873134-11e4-4f8a-8e41-f8a44c47d505
+
+info:
+  name: >
+    Schema & Structured Data for WP & AMP <= 1.71.1 - Unauthenticated Stored Cross-Site Scripting via 'saswp_review_text' Parameter
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/aa873134-11e4-4f8a-8e41-f8a44c47d505?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/schema-and-structured-data-for-wp/"
+    google-query: inurl:"/wp-content/plugins/schema-and-structured-data-for-wp/"
+    shodan-query: 'http.html:"wp-content/plugins/schema-and-structured-data-for-wp/"'
+  tags: cve,wordpress,wp-plugin,schema-and-structured-data-for-wp,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/schema-and-structured-data-for-wp/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "schema-and-structured-data-for-wp"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 1.71.1')
