@@ -1,0 +1,51 @@
+id: dr_flex-e2d1c3c0-fd3b-4380-bafe-58c44a13d8ee
+
+info:
+  name: >
+    Dr. Flex <= 2.0.3 - Unauthenticated SQL Injection via REST Route
+  author: topscoder
+  severity: critical
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/e2d1c3c0-fd3b-4380-bafe-58c44a13d8ee?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/dr-flex/"
+    google-query: inurl:"/wp-content/plugins/dr-flex/"
+    shodan-query: 'http.html:"wp-content/plugins/dr-flex/"'
+  tags: cve,wordpress,wp-plugin,dr-flex,critical,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/dr-flex/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "dr-flex"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.0.3')
