@@ -1,0 +1,51 @@
+id: advanced_spoiler-03a3cc95-c553-4df4-bda7-7b6d8e6e3290
+
+info:
+  name: >
+    Advanced Spoiler <= 2.02 - Unauthenticated Stored Cross-Site Scripting via 'show' Shortcode Attribute in Comment
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/03a3cc95-c553-4df4-bda7-7b6d8e6e3290?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/advanced-spoiler/"
+    google-query: inurl:"/wp-content/plugins/advanced-spoiler/"
+    shodan-query: 'http.html:"wp-content/plugins/advanced-spoiler/"'
+  tags: cve,wordpress,wp-plugin,advanced-spoiler,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/advanced-spoiler/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "advanced-spoiler"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 2.02')
