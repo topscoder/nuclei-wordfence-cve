@@ -1,0 +1,51 @@
+id: woocommerce_gift_wrapper-1e69662a-45c4-4eb2-9edc-3424d8997ae6
+
+info:
+  name: >
+    Gift Wrapper for WooCommerce <= 6.32 - Unauthenticated Stored Cross-Site Scripting via 'note' Parameter
+  author: topscoder
+  severity: high
+  description: >
+    
+  reference:
+    - https://github.com/topscoder/nuclei-wordfence-cve
+    - https://www.wordfence.com/threat-intel/vulnerabilities/id/1e69662a-45c4-4eb2-9edc-3424d8997ae6?source=api-scan
+  classification:
+    cvss-metrics: 
+    cvss-score: 
+    cve-id: 
+  metadata:
+    fofa-query: "wp-content/plugins/woocommerce-gift-wrapper/"
+    google-query: inurl:"/wp-content/plugins/woocommerce-gift-wrapper/"
+    shodan-query: 'http.html:"wp-content/plugins/woocommerce-gift-wrapper/"'
+  tags: cve,wordpress,wp-plugin,woocommerce-gift-wrapper,high,candidate
+
+http:
+  - method: GET
+    redirects: true
+    max-redirects: 3
+    path:
+      - "{{BaseURL}}/wp-content/plugins/woocommerce-gift-wrapper/readme.txt"
+
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex:
+          - "(?mi)Stable tag:\\s*([0-9.]+)"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "woocommerce-gift-wrapper"
+        part: body
+
+      - type: dsl
+        dsl:
+          - compare_versions(version, '<= 6.32')
